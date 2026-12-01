@@ -11,16 +11,17 @@ interface ProjectCardProps {
 
 export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
   const visibleTags = project.techStack.slice(0, 4);
+  const slideFromX = index % 2 === 0 ? -18 : 18;
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.35, delay: index * 0.04 }}
-      className="group flex flex-col justify-between h-full rounded-xl bg-[#101B35]/55 border border-[#E8EDF5]/[0.09] hover:border-[#2878D0]/50 transition-colors duration-200 overflow-hidden"
+      initial={{ opacity: 0, x: slideFromX }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 'some' }}
+      transition={{ duration: 0.35, ease: 'easeOut' }}
+      className="group flex flex-col justify-between h-full min-w-0 rounded-xl bg-[#101B35]/55 border border-[#E8EDF5]/[0.09] hover:border-[#2878D0]/50 transition-colors duration-200 overflow-hidden"
     >
-      <div>
+      <div className="min-w-0">
         {/* 1. Project screenshot (consistent 16:9 aspect ratio across all cards) */}
         <Link
           to={`/projects/${project.slug}`}
@@ -35,7 +36,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
           />
         </Link>
 
-        <div className="p-6 pb-4">
+        <div className="p-5 sm:p-6 pb-4">
           {/* 2. Project type */}
           <div className="font-mono text-[11px] font-medium tracking-widest uppercase text-[#2878D0]">
             {project.cardLabel}
@@ -46,7 +47,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
             to={`/projects/${project.slug}`}
             className="block mt-2 group-hover:text-[#2878D0] transition-colors"
           >
-            <h3 className="text-xl font-semibold text-[#E8EDF5] tracking-tight leading-snug">
+            <h3 className="text-lg sm:text-xl font-semibold text-[#E8EDF5] tracking-tight leading-snug break-words">
               {project.title}
             </h3>
           </Link>
@@ -66,7 +67,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, index }) => {
         </div>
       </div>
 
-      <div className="px-6 pb-6 pt-3 mt-auto flex flex-col gap-4">
+      <div className="px-5 sm:px-6 pb-5 sm:pb-6 pt-3 mt-auto flex flex-col gap-4 min-w-0">
         {/* 6. 3–4 relevant technology tags */}
         <div className="flex flex-wrap items-center gap-1.5">
           {visibleTags.map((tech) => (

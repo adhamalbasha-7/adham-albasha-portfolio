@@ -28,26 +28,26 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-all duration-200 ${
+      className={`sticky top-0 z-50 w-full transition-all duration-200 ${
         scrolled
           ? 'glass-nav'
           : 'bg-[#080B12]/95 border-b border-[#E8EDF5]/[0.06]'
       }`}
     >
       <div className="section-container">
-        <div className="flex items-center justify-between h-16 sm:h-20">
+        <div className="flex items-center justify-between gap-2 h-16 sm:h-20 min-w-0">
           <Link
             to="/"
-            className="group flex items-center gap-3 focus:outline-none"
+            className="group flex items-center gap-2.5 sm:gap-3 min-w-0 focus:outline-none"
             aria-label="Adham Albasha Home"
           >
-            <BrandLogo className="w-9 h-9 shrink-0" />
-            <span className="font-semibold text-base sm:text-lg text-[#E8EDF5] tracking-tight">
+            <BrandLogo className="w-8 h-8 sm:w-9 sm:h-9 shrink-0" />
+            <span className="font-semibold text-sm sm:text-lg text-[#E8EDF5] tracking-tight truncate">
               Adham <span className="text-[#2878D0]">Albasha</span>
             </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
+          <nav className="hidden md:flex items-center gap-7 shrink-0" aria-label="Main navigation">
             {navLinks.map((link) => {
               const targetHash = link.to.replace('/', '');
               const isActive =
@@ -57,7 +57,7 @@ export const Navbar: React.FC = () => {
                 <Link
                   key={link.label}
                   to={link.to}
-                  className={`relative py-1.5 text-sm font-medium transition-colors ${
+                  className={`relative py-1.5 text-sm font-medium transition-colors whitespace-nowrap ${
                     isActive
                       ? 'text-[#E8EDF5]'
                       : 'text-[#E8EDF5]/70 hover:text-[#E8EDF5]'
@@ -72,18 +72,20 @@ export const Navbar: React.FC = () => {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <Link
               to="/#contact"
-              className="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-full text-sm font-medium border border-[#2878D0]/60 text-[#E8EDF5] hover:bg-[#2878D0] hover:border-[#2878D0] transition-colors duration-200"
+              className="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-full text-sm font-medium border border-[#2878D0]/60 text-[#E8EDF5] hover:bg-[#2878D0] hover:border-[#2878D0] transition-colors duration-200 whitespace-nowrap"
             >
               Contact
             </Link>
 
             <button
+              type="button"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle navigation menu"
-              className="md:hidden p-2 rounded-lg border border-[#E8EDF5]/15 text-[#E8EDF5]/80 hover:text-[#E8EDF5] hover:border-[#E8EDF5]/30 transition-colors"
+              aria-expanded={mobileOpen}
+              className="md:hidden p-2 rounded-lg border border-[#E8EDF5]/15 text-[#E8EDF5]/80 hover:text-[#E8EDF5] hover:border-[#E8EDF5]/30 transition-colors shrink-0"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -97,6 +99,7 @@ export const Navbar: React.FC = () => {
             <Link
               key={link.label}
               to={link.to}
+              onClick={() => setMobileOpen(false)}
               className="block px-3 py-2.5 rounded-lg text-sm font-medium text-[#E8EDF5]/80 hover:bg-[#101B35] hover:text-[#E8EDF5] transition-colors"
             >
               {link.label}
@@ -105,6 +108,7 @@ export const Navbar: React.FC = () => {
           <div className="pt-3">
             <Link
               to="/#contact"
+              onClick={() => setMobileOpen(false)}
               className="block w-full text-center px-4 py-2.5 rounded-lg text-sm font-medium bg-[#2878D0] text-[#E8EDF5]"
             >
               Contact

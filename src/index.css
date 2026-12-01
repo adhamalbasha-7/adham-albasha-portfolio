@@ -3,27 +3,50 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  html,
+  body {
     background-color: #080B12;
     color: #E8EDF5;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
-  body {
-    @apply font-sans bg-[#080B12] text-[#E8EDF5];
+  #root {
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background-color: rgba(40, 120, 208, 0.3);
+    color: #E8EDF5;
   }
 }
 
-@layer utilities {
-  .glass-nav {
-    @apply bg-[#080B12]/90 backdrop-blur-md border-b border-[#E8EDF5]/10;
-  }
+.glass-nav {
+  background: rgba(8, 11, 18, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(232, 237, 245, 0.08);
+}
 
-  .minimal-surface {
-    @apply bg-[#101B35]/60 border border-[#E8EDF5]/10 rounded-xl transition-colors duration-200;
-  }
+.minimal-surface {
+  background: #101B35;
+  border: 1px solid rgba(232, 237, 245, 0.09);
+}
 
+.section-container {
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
   .section-container {
-    @apply max-w-6xl mx-auto px-5 sm:px-8 lg:px-10;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
   }
 }

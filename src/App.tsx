@@ -1,5 +1,6 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
 import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -10,22 +11,24 @@ import { NotFoundPage } from './pages/NotFoundPage';
 
 export function App() {
   return (
-    <ThemeProvider>
-      <BrowserRouter>
-        <ScrollToTop />
-        <div className="min-h-screen flex flex-col bg-[#080B12] text-[#E8EDF5]">
-          <Navbar />
-          <main className="flex-grow">
-            <Routes>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/projects/:slug" element={<ProjectDetailPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
-      </BrowserRouter>
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <Router>
+          <div className="min-h-screen flex flex-col bg-[#080B12] text-[#E8EDF5] overflow-x-clip">
+            <ScrollToTop />
+            <Navbar />
+            <main className="flex-1 min-w-0">
+              <Routes>
+                <Route path="/" element={<HomePage />} />
+                <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </main>
+            <Footer />
+          </div>
+        </Router>
+      </ThemeProvider>
+    </MotionConfig>
   );
 }
 
