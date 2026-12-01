@@ -10,7 +10,7 @@ export const AboutSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="bg-gradient-to-b from-[#101B35]/45 via-[#080B12] to-[#080B12] pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-[#E8EDF5]/[0.08]"
+      className="bg-gradient-to-b from-[#101B35]/45 via-[#080B12] to-[#080B12] pt-10 pb-16 sm:pt-20 sm:pb-24 border-b border-[#E8EDF5]/[0.08]"
     >
       <div className="section-container">
         <motion.div
@@ -19,26 +19,34 @@ export const AboutSection: React.FC = () => {
           transition={{ duration: 0.4 }}
           className="mb-10 pb-8 sm:mb-12 sm:pb-10 border-b border-[#E8EDF5]/[0.08] flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8"
         >
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-6 min-w-0">
-            <div className="w-24 h-28 sm:w-28 sm:h-32 rounded-xl overflow-hidden bg-[#101B35] border border-[#2878D0]/45 shrink-0 shadow-sm">
-              <img
-                src={profilePhoto}
-                alt="Adham Albasha"
-                className="w-full h-full object-cover object-top"
-              />
+          <div className="min-w-0 flex-1">
+            {/* Horizontal photo + name/title row across mobile, tablet, and desktop */}
+            <div className="flex flex-row items-center gap-3.5 min-[375px]:gap-4 sm:gap-6 min-w-0">
+              <div className="w-[72px] h-[88px] min-[375px]:w-20 min-[375px]:h-24 sm:w-28 sm:h-32 rounded-xl overflow-hidden bg-[#101B35] border border-[#2878D0]/45 shrink-0 shadow-sm">
+                <img
+                  src={profilePhoto}
+                  alt="Adham Albasha"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+
+              <div className="min-w-0 flex-1">
+                <h1 className="text-[1.45rem] min-[375px]:text-[1.7rem] sm:text-5xl font-bold tracking-tight text-[#E8EDF5] leading-[1.15]">
+                  {profileData.name}
+                </h1>
+                <p className="mt-1 sm:mt-1.5 text-sm min-[375px]:text-base sm:text-xl font-medium text-[#2878D0] leading-snug">
+                  {profileData.role}
+                </p>
+                {/* Tagline inline beside photo on sm+ screens; full-width below photo+name row on mobile */}
+                <p className="hidden sm:block mt-2.5 text-base text-[#E8EDF5]/75 max-w-2xl leading-relaxed">
+                  {profileData.tagline}
+                </p>
+              </div>
             </div>
 
-            <div className="min-w-0">
-              <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#E8EDF5] leading-tight break-words">
-                {profileData.name}
-              </h1>
-              <p className="mt-1.5 text-lg sm:text-xl font-medium text-[#2878D0]">
-                {profileData.role}
-              </p>
-              <p className="mt-2.5 text-sm sm:text-base text-[#E8EDF5]/75 max-w-2xl leading-relaxed">
-                {profileData.tagline}
-              </p>
-            </div>
+            <p className="sm:hidden mt-4 text-sm text-[#E8EDF5]/75 leading-relaxed">
+              {profileData.tagline}
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 shrink-0">
