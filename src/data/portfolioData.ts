@@ -1,4 +1,4 @@
-import { ProjectCaseStudy, SkillGroup, JourneyItem } from '../types/portfolio';
+import { ProjectCaseStudy, JourneyItem } from '../types/portfolio';
 import akfTenderScreenshot from '../assets/projects/akf-tender.png';
 import bloodDonationScreenshot from '../assets/projects/blood-donation-network.png';
 import mysteryRoomScreenshot from '../assets/projects/mystery-room.jpg';
@@ -195,58 +195,26 @@ export const projectsData: ProjectCaseStudy[] = [
   }
 ];
 
-export const skillGroups: SkillGroup[] = [
-  {
-    title: 'Frontend',
-    description: '',
-    items: [
-      'HTML5',
-      'CSS3',
-      'JavaScript',
-      'TypeScript',
-      'React',
-      'Redux Toolkit',
-      'Bootstrap',
-      'React Native',
-      'Expo'
-    ]
-  },
-  {
-    title: 'Backend',
-    description: '',
-    items: [
-      'Node.js',
-      'Express.js',
-      'NestJS',
-      'REST APIs'
-    ]
-  },
-  {
-    title: 'Databases',
-    description: '',
-    items: [
-      'PostgreSQL',
-      'Prisma',
-      'MongoDB'
-    ]
-  },
-  {
-    title: 'Tools',
-    description: '',
-    items: [
-      'Git',
-      'GitHub'
-    ]
-  },
-  {
-    title: 'Engineering Foundations',
-    description: '',
-    items: [
-      'Data Structures and Algorithms',
-      'Automatic Control and Computer Engineering',
-      'Web Science Foundations'
-    ]
-  }
+export const skillsList: string[] = [
+  'HTML5',
+  'CSS3',
+  'JavaScript',
+  'TypeScript',
+  'React',
+  'Redux Toolkit',
+  'Bootstrap',
+  'React Native',
+  'Expo',
+  'Node.js',
+  'Express.js',
+  'NestJS',
+  'REST APIs',
+  'PostgreSQL',
+  'Prisma',
+  'MongoDB',
+  'Data Structures and Algorithms',
+  'Automatic Control and Computer Engineering',
+  'Web Science Foundations'
 ];
 
 export const journeyData: JourneyItem[] = [

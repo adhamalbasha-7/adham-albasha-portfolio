@@ -1,13 +1,52 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { MapPin, GraduationCap, Code2 } from 'lucide-react';
+import { MapPin, GraduationCap, Code2, ArrowRight } from 'lucide-react';
 import { SectionHeading } from '../components/SectionHeading';
 import { profileData } from '../data/portfolioData';
 
 export const AboutSection: React.FC = () => {
   return (
-    <section id="about" className="py-20 sm:py-28 border-b border-[#E8EDF5]/[0.08]">
+    <section
+      id="about"
+      className="bg-gradient-to-b from-[#101B35]/45 via-[#080B12] to-[#080B12] pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-[#E8EDF5]/[0.08]"
+    >
       <div className="section-container">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4 }}
+          className="mb-12 pb-10 border-b border-[#E8EDF5]/[0.08] flex flex-col md:flex-row md:items-end justify-between gap-6"
+        >
+          <div>
+            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[#E8EDF5] leading-tight">
+              {profileData.name}
+            </h1>
+            <p className="mt-2 text-lg sm:text-xl font-medium text-[#2878D0]">
+              {profileData.role}
+            </p>
+            <p className="mt-3 text-sm sm:text-base text-[#E8EDF5]/75 max-w-2xl leading-relaxed">
+              {profileData.tagline}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <Link
+              to="/#projects"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#2878D0] hover:bg-[#2065B3] text-[#E8EDF5] font-medium text-sm transition-colors duration-200"
+            >
+              Explore Projects
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/#contact"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-[#E8EDF5]/20 hover:border-[#2878D0] text-[#E8EDF5]/85 hover:text-[#E8EDF5] font-medium text-sm transition-colors duration-200"
+            >
+              Contact
+            </Link>
+          </div>
+        </motion.div>
+
         <SectionHeading
           eyebrow="About"
           title="Background & Education"

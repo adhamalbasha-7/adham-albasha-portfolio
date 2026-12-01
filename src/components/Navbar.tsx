@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
-import { profileData } from '../data/portfolioData';
+import { BrandLogo } from './BrandLogo';
 
 const navLinks = [
-  { label: 'Home', to: '/' },
   { label: 'About', to: '/#about' },
   { label: 'Projects', to: '/#projects' },
   { label: 'Skills', to: '/#skills' },
@@ -40,21 +39,20 @@ export const Navbar: React.FC = () => {
           <Link
             to="/"
             className="group flex items-center gap-3 focus:outline-none"
-            aria-label="Home"
+            aria-label="Adham Albasha Home"
           >
-            <div className="w-8 h-8 rounded-lg bg-[#101B35] border border-[#2878D0]/40 text-[#2878D0] flex items-center justify-center font-mono font-bold text-sm transition-colors group-hover:border-[#2878D0]">
-              A
-            </div>
+            <BrandLogo className="w-9 h-9 shrink-0" />
             <span className="font-semibold text-base sm:text-lg text-[#E8EDF5] tracking-tight">
               Adham <span className="text-[#2878D0]">Albasha</span>
             </span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-7">
+          <nav className="hidden md:flex items-center gap-7" aria-label="Main navigation">
             {navLinks.map((link) => {
+              const targetHash = link.to.replace('/', '');
               const isActive =
-                (link.to === '/' && location.pathname === '/' && !location.hash) ||
-                (link.to.startsWith('/#') && location.hash === link.to.replace('/', ''));
+                location.pathname === '/' &&
+                (location.hash === targetHash || (!location.hash && targetHash === '#about'));
               return (
                 <Link
                   key={link.label}

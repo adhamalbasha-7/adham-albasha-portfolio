@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { SectionHeading } from '../components/SectionHeading';
-import { skillGroups } from '../data/portfolioData';
+import { skillsList } from '../data/portfolioData';
 
 export const SkillsSection: React.FC = () => {
   return (
@@ -12,35 +12,24 @@ export const SkillsSection: React.FC = () => {
           title="Technical Skills & Foundations"
         />
 
-        <div className="divide-y divide-[#E8EDF5]/10 border-t border-b border-[#E8EDF5]/10">
-          {skillGroups.map((group, catIdx) => (
-            <motion.div
-              key={group.title}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.35, delay: catIdx * 0.05 }}
-              className="py-6 sm:py-7 grid md:grid-cols-12 gap-4 md:gap-8 items-center"
-            >
-              <div className="md:col-span-4">
-                <h3 className="text-base font-semibold text-[#E8EDF5]">
-                  {group.title}
-                </h3>
-              </div>
-
-              <div className="md:col-span-8 flex flex-wrap gap-2">
-                {group.items.map((skillName) => (
-                  <span
-                    key={skillName}
-                    className="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-mono bg-[#101B35]/70 text-[#E8EDF5]/90 border border-[#E8EDF5]/10"
-                  >
-                    {skillName}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.35 }}
+          className="p-6 sm:p-8 rounded-xl bg-[#101B35]/45 border border-[#E8EDF5]/[0.09]"
+        >
+          <div className="flex flex-wrap gap-2.5 sm:gap-3">
+            {skillsList.map((skillName) => (
+              <span
+                key={skillName}
+                className="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-mono bg-[#080B12]/75 text-[#E8EDF5]/90 border border-[#E8EDF5]/10 hover:border-[#2878D0]/50 transition-colors duration-200"
+              >
+                {skillName}
+              </span>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   );

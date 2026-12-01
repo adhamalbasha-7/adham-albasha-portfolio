@@ -1,5 +1,4 @@
 import React from 'react';
-import { HeroSection } from '../sections/HeroSection';
 import { AboutSection } from '../sections/AboutSection';
 import { ProjectsSection } from '../sections/ProjectsSection';
 import { SkillsSection } from '../sections/SkillsSection';
@@ -9,7 +8,6 @@ import { ContactSection } from '../sections/ContactSection';
 export const HomePage: React.FC = () => {
   return (
     <>
-      <HeroSection />
       <AboutSection />
       <ProjectsSection />
       <SkillsSection />
